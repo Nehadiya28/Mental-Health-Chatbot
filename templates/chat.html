@@ -1,0 +1,101 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Chatbot</title> 
+    <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #fafafa; 
+            color: #333; 
+            margin: 0; 
+            padding: 0; 
+            text-align: center; 
+        } 
+ 
+        .chat-container { 
+            background-color: #ffffff; 
+            display: inline-block; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            max-width: 600px; 
+            width: 100%; 
+            margin-top: 20px; 
+        } 
+ 
+        p { 
+            font-size: 18px; 
+            margin: 10px 0; 
+        } 
+ 
+        .user-message { 
+            color: #1e90ff; 
+            font-weight: bold; 
+        } 
+ 
+        .bot-response { 
+            color: #2e8b57; 
+            font-weight: normal; 
+        } 
+ 
+        input[type="text"] { 
+ 
+            margin-top: 10px; 
+            padding: 10px; 
+            font-size: 16px; 
+            border-radius: 5px; 
+            border: 1px solid #ccc; 
+            width: 80%; 
+            max-width: 300px; 
+            margin-bottom: 20px; 
+        } 
+ 
+        button { 
+            background-color: #4CAF50; 
+            color: white; 
+            font-size: 18px; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            width: 150px; 
+        } 
+ 
+        button:hover { 
+            background-color: #45a049; 
+        } 
+ 
+        .note { 
+            color: #888; 
+            font-style: italic; 
+            margin-top: 20px; 
+        } 
+    </style> 
+</head> 
+<body> 
+    <h1>Mental Health Chatbot</h1> 
+    <div class="chat-container"> 
+        <h3>Your current mood: {{ mood }}</h3> 
+ 
+        {% if user_message and greeting_response %} 
+            <p class="user-message"><strong>You:</strong> {{ user_message }}</p> 
+            <p class="bot-response"><strong>Bot:</strong> {{ greeting_response }}</p> 
+        {% endif %} 
+ 
+        {% if mood_response %} 
+            <p class="bot-response"><strong>Bot:</strong> {{ mood_response }}</p> 
+ 
+        {% endif %} 
+ 
+        <form action="" method="POST"> 
+            <p><input type="text" name="message" placeholder="Type your message here" 
+required></p> 
+            <button type="submit">Send</button> 
+        </form> 
+ 
+        <p class="note"><strong>Note:</strong> Type "quit" to end the chat.</p> 
+    </div> 
+</body> 
+</html> 
